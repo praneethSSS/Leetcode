@@ -10,33 +10,34 @@
  */
 class Solution {
 public:
-    ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
+    ListNode* mergeTwoLists(ListNode* List1, ListNode* List2) {
         ListNode* dummy = new ListNode();
         ListNode* ans = dummy;
 
-        while(list1 != nullptr && list2 != nullptr){
+        
 
-            if(list1->val <= list2->val){
-                ans->next = new ListNode(list1->val);
-                list1 = list1->next;
+        while(List1!=NULL && List2!=NULL){
+            if(List1->val < List2->val){
+                ans->next = new ListNode(List1->val);
+                ans = ans->next;
+                List1 = List1->next;
             }else{
-                ans->next = new ListNode(list2->val);
-                list2 = list2->next;
+                ans->next = new ListNode(List2->val);
+                ans = ans->next;
+                List2 = List2->next;
             }
-            ans = ans->next;
-
         }
 
-        while(list1 != nullptr){
-            ans->next = new ListNode(list1->val);
-            list1 = list1->next;
+        while(List1!=NULL){
+            ans->next = new ListNode(List1->val);
             ans = ans->next;
+            List1 = List1->next;
         }
 
-        while(list2 != nullptr){
-            ans->next = new ListNode(list2->val);
-            list2 = list2->next;
+        while(List2!=NULL){
+            ans->next = new ListNode(List2->val);
             ans = ans->next;
+            List2 = List2->next;
         }
 
         return dummy->next;
