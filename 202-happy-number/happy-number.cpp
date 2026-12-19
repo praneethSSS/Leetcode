@@ -18,7 +18,7 @@ public:
             fast = findSquare(findSquare(fast));
         }while(slow!=fast);
 
-        if(fast == 1){
+        if(slow == 1){
             return true;
         }
 
