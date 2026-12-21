@@ -35,7 +35,9 @@ public:
         before->next = prev;
         start->next = temp;
 
-        return dummy->next;
+        ListNode* result = dummy->next;
+        delete dummy;
+        return result;
 
     }
 };
